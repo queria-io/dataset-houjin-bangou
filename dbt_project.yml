@@ -17,10 +17,15 @@ clean-targets:
 models:
   houjin_bangou:
     +database: houjin_bangou
-    main:
+    legal_entities:
+      # 取り直せない変更履歴を溜めるので、テーブルのまま前のスキーマ main に置く（hidden）
       raw:
+        +schema: main
         +materialized: table
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
+
+vars:
+  public_names: true
