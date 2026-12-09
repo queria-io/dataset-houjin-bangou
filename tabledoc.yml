@@ -34,5 +34,5 @@ contributors:
 spatial_coverage: [JP]
 update_frequency: daily
 schemas:
-  - name: main
-    title: 法人情報マスタ
+  - name: legal_entities
+    title: 法人番号

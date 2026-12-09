@@ -15,7 +15,7 @@ raw は法人番号をキーにした incremental モデルで、2系統で更�
 
 ## 変更履歴
 
-`raw_houjin_bangou_records` は、全件・差分とも読んだ行を重複を除いてすべて溜める（`full_refresh=false` なので月次フルでも作り直さない）。同じ行の判定は seq と `_source_date` を除いた全列のハッシュ（`_record_hash`）。`mart_houjin_bangou_history` はこれを毎回作り直す。
+`raw_houjin_bangou_records` は、全件・差分とも読んだ行を重複を除いてすべて溜める（`full_refresh=false` なので月次フルでも作り直さない）。同じ行の判定は seq と `_source_date` を除いた全列のハッシュ（`_record_hash`）。`legal_entity_number_changes` はこれを毎回作り直す。
 
 - 同じ変更（法人番号・処理区分・変更年月日）が何度か載ったときは、最後に取り込んだ行を使う（`stg_houjin_bangou_records`）。訂正の行や、後の変更で latest=0 になった行も同じ扱い
 - 過去分は日次の incremental が続きから少しずつ取り、`houjin_history_csv_paths` で `raw_houjin_bangou_records` にだけ足す（`raw_houjin_bangou` には入れない）
