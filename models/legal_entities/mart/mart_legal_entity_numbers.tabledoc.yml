@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 国税庁法人番号
-description: |-
-  国税庁が公表する法人番号のうち、現存する法人の最新の情報です。1 行が 1 法人で、商号・所在地・法人種別・法人番号指定年月日を持ちます。
+title:
+  ja: 国税庁法人番号
+  en: Corporate numbers
+description:
+  ja: |-
+    国税庁が公表する法人番号のうち、現存する法人の最新の情報です。1 行が 1 法人で、商号・所在地・法人種別・法人番号指定年月日を収録しています。
 
-  - 検索対象除外の法人と登記閉鎖済みの法人は含みません
+    - 検索対象除外の法人と、登記記録が閉鎖された法人は含みません
+  en: |-
+    Latest information on existing corporations among the corporate numbers published by the National Tax Agency. Each row is one corporation, with its trade name, address, corporation type, and the date the corporate number was assigned.
+
+    - Corporations excluded from search and corporations whose registry records are closed are not included.
 primary_key: [legal_entity_number]
 sources: [houjin-bangou]
 columns:
@@ -16,7 +23,7 @@ columns:
     description: ファイル内の連番（恒久的な識別子ではない）
   - name: process
     title: 処理区分
-    description: 01=新規、11=商号変更、12=所在地変更、21=登記記録の閉鎖等 等
+    description: 01=新規、11=商号変更、12=所在地変更、21=登記記録の閉鎖等など
   - name: correct
     title: 訂正区分
     description: 0=訂正以外、1=訂正

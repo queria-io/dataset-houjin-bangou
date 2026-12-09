@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: houjin_bangou
-title: 国税庁法人番号
-description: |-
-  国税庁が公表する全国の法人番号と、商号・所在地・法人種別・法人番号指定年月日です。現存する約 500 万法人の最新の情報と、閉鎖した法人を含む商号・所在地の変更履歴を収録しています。法人番号で他のデータセットと結合できます。
+title:
+  ja: 国税庁法人番号
+  en: Corporate Numbers (National Tax Agency)
+description:
+  ja: |-
+    国税庁が公表する全国の法人番号のデータセットです。法人ごとに、商号・所在地・法人種別・法人番号指定年月日を収録しています。現存する約 500 万法人の最新の情報と、閉鎖した法人を含む商号・所在地の変更履歴があります。法人番号で他のデータセットと結合できます。
 
-  出典：国税庁法人番号公表サイト（国税庁）。国税庁法人番号システムの Web-API 機能を利用して取得した情報をもとに作成していますが、内容は国税庁によって保証されたものではありません。公共データ利用規約（第1.0版）に準拠した利用条件のもとで再配布しています。最新性・正確性・完全性等が保証されたものではありません。
+    出典：国税庁法人番号公表サイト（国税庁）。国税庁法人番号システムの Web-API 機能を利用して取得した情報をもとに作成していますが、内容は国税庁によって保証されたものではありません。公共データ利用規約（第1.0版）に準拠した利用条件のもとで再配布しています。最新性・正確性・完全性等が保証されたものではありません。
+  en: |-
+    Corporate numbers published by Japan's National Tax Agency, covering corporations nationwide. For each corporation, the dataset has the trade name, address, corporation type, and the date the corporate number was assigned. It holds the latest information on about 5 million existing corporations, and the change history of trade names and addresses, including closed corporations. The corporate number can be used to join with other datasets.
+
+    Source: National Tax Agency Corporate Number Publication Site (National Tax Agency). This dataset was created from information obtained through the Web-API of the National Tax Agency's Corporate Number System, but the National Tax Agency does not guarantee its content. It is redistributed under terms of use that conform to the Public Data License (version 1.0). Its currency, accuracy, and completeness are not guaranteed.
 image: cover.png
 topics:
   - 法人番号
