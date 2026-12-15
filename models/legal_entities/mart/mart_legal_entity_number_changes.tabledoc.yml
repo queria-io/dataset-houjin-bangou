@@ -19,7 +19,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13桁
-    entity: corporate_number
+    entity: legal_entity
   - name: history_seq
     title: 履歴の順番
     description: 法人番号ごとに変更年月日の古い順に 1 から振った番号
