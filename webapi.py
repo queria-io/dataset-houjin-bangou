@@ -13,10 +13,12 @@
 
 from __future__ import annotations
 
+import csv
 import time
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
+from io import StringIO
 from pathlib import Path
 
 import httpx
@@ -60,10 +62,37 @@ def _pages(
         yield _get(client, path, {**params, "divide": str(n)}, wait)
 
 
-def fetch_diff(client: httpx.Client, app_id: str, day: date, wait: float = 1.0) -> str:
-    """day に更新された法人の行を、ダウンロードの差分と同じ CSV (ヘッダーなし) で返す。"""
+def diff_pages(client: httpx.Client, app_id: str, day: date, wait: float = 1.0) -> list[Page]:
+    """day に更新された法人の行をページ単位で返す。"""
     params = {"id": app_id, "from": day.isoformat(), "to": day.isoformat()}
-    return "".join(p.body for p in _pages(client, "diff", params, wait))
+    return list(_pages(client, "diff", params, wait))
+
+
+def fetch_diff(client: httpx.Client, app_id: str, day: date, wait: float = 1.0) -> str:
+    return "".join(p.body for p in diff_pages(client, app_id, day, wait))
+
+
+def complete_diff(pages: list[Page]) -> bool:
+    """取得記録用の照合。空の日も、0 件を示す応答が必要。"""
+    if not pages:
+        return False
+    total = pages[0].total
+    count = 0
+    for n, page in enumerate(pages, 1):
+        if (page.total, page.divide_number, page.divide_size) != (total, n, len(pages)):
+            return False
+        if not page.body and (total != 0 or len(pages) != 1):
+            return False
+        if n < len(pages) and not page.body.endswith("\n"):
+            return False
+        try:
+            for row in csv.reader(StringIO(page.body), strict=True):
+                if len(row) != 30:
+                    return False
+                count += 1
+        except csv.Error:
+            return False
+    return count == total
 
 
 def fetch_history(

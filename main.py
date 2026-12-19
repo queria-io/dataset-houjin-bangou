@@ -26,6 +26,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
 import tempfile
 from collections.abc import Generator
@@ -102,6 +103,35 @@ def _post_download(client: httpx.Client, url: str, token: str, file_no: str, des
     out = dest / (filename or f"houjin_{file_no}.zip")
     out.write_bytes(resp.content)
     return out
+
+
+def _report_fetch(scope: str, start: date, end: date) -> None:
+    """取得期間の通知に失敗しても、ビルドを続行する。"""
+    script = Path(__file__).parent / "shared/scripts/dataset_event.py"
+    if os.environ.get("GITHUB_ACTIONS") != "true" or not script.is_file():
+        return
+    try:
+        subprocess.run(
+            [sys.executable, str(script), "fetched", ".", start.isoformat(), end.isoformat(), scope],
+            check=False,
+            timeout=6,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        logger.warning("取得期間の送信を完了できませんでした")
+
+
+def _report_full(csv_url: str) -> None:
+    """全件の基準日は実際に読み込んだ全国版の CSV 名から取る。"""
+    name = Path(csv_url).name
+    match = re.fullmatch(r"00_zenkoku_all_([0-9]{8})[.]csv", name, re.IGNORECASE)
+    if not match:
+        return
+    try:
+        day = date.fromisoformat(match[1])
+    except ValueError:
+        return
+    if day <= datetime.now(JST).date():
+        _report_fetch("full", day, day)
 
 
 def download_full(client: httpx.Client, dest_dir: Path) -> str:
@@ -220,11 +250,18 @@ def fetch_daily(client: httpx.Client, app_id: str, dest: Path, after: date) -> l
     yesterday = datetime.now(JST).date() - timedelta(1)
     targets = webapi.days(after + timedelta(1), yesterday)
     logger.info("差分対象: %d 日分 (after=%s)", len(targets), after)
-    written = [
-        webapi.write_csv(dest, f"diff_{d:%Y%m%d}.csv", webapi.fetch_diff(client, app_id, d))
-        for d in targets
-    ]
-    return [str(p) for p in written if p]
+    paths = []
+    complete = True
+    for day in targets:
+        pages = webapi.diff_pages(client, app_id, day)
+        body = "".join(page.body for page in pages)
+        path = webapi.write_csv(dest, f"diff_{day:%Y%m%d}.csv", body)
+        if path:
+            paths.append(str(path))
+        complete = complete and webapi.complete_diff(pages)
+    if targets and complete:
+        _report_fetch("diff", targets[0], targets[-1])
+    return paths
 
 
 def fetch_backfill(client: httpx.Client, app_id: str, dest: Path, n_days: int) -> list[str]:
@@ -304,6 +341,8 @@ def main() -> None:
             build_cmd += ["--select", "raw_houjin_bangou_records+"]
 
         _dbt([["deps"], build_cmd, ["docs", "generate", "--target", target, "--vars", var_arg]])
+        if full_refresh:
+            _report_full(paths[0])
 
 
 if __name__ == "__main__":
