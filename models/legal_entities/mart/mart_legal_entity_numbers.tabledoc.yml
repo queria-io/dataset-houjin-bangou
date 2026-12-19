@@ -17,7 +17,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13桁
-    entity: corporate_number
+    entity: legal_entity
   - name: seq
     title: 一連番号
     description: ファイル内の連番（恒久的な識別子ではない）
