@@ -4,13 +4,17 @@ title:
   en: Corporate numbers
 description:
   ja: |-
-    国税庁が公表する法人番号のうち、現存する法人の最新の情報です。1 行が 1 法人で、商号・所在地・法人種別・法人番号指定年月日を収録しています。
+    国税庁が公表する法人番号の最新の情報です。1 行が 1 法人で、商号・所在地・法人種別・法人番号指定年月日と、登記記録が閉鎖された日・事由を収録しています。
 
-    - 検索対象除外の法人と、登記記録が閉鎖された法人は含みません
+    - 登記記録が閉鎖された法人も含みます。現存する法人だけを数えるときは `NOT is_closed` で絞ってください
+    - 閉鎖された法人の商号・所在地は、閉鎖された時点のものです
+    - 検索対象除外の法人は含みません
   en: |-
-    Latest information on existing corporations among the corporate numbers published by the National Tax Agency. Each row is one corporation, with its trade name, address, corporation type, and the date the corporate number was assigned.
+    Latest information on the corporate numbers published by the National Tax Agency. Each row is one corporation, with its trade name, address, corporation type, the date the corporate number was assigned, and the date and reason its registry record was closed.
 
-    - Corporations excluded from search and corporations whose registry records are closed are not included.
+    - Corporations whose registry records are closed are included. To count only existing corporations, filter with `NOT is_closed`.
+    - The trade name and address of a closed corporation are those at the time of closure.
+    - Corporations excluded from search are not included.
 primary_key: [legal_entity_number]
 sources: [houjin-bangou]
 columns:
@@ -59,6 +63,15 @@ columns:
     entity: postal_code
   - name: address_outside
     title: 国外所在地
+  - name: close_date
+    title: 登記記録の閉鎖等年月日
+    description: 現存する法人では NULL
+  - name: close_cause
+    title: 登記記録の閉鎖等の事由
+    description: 01=清算の結了等、11=合併による解散等、21=登記官による閉鎖、31=その他の清算の結了等。現存する法人では NULL
+  - name: successor_legal_entity_number
+    title: 承継先法人番号
+    description: 合併で解散した法人の承継先
   - name: change_cause
     title: 変更事由の詳細
   - name: assignment_date
@@ -73,3 +86,6 @@ columns:
     title: 国外所在地（英語）
   - name: name_kana
     title: フリガナ
+  - name: is_closed
+    title: 閉鎖
+    description: 登記記録が閉鎖された法人なら true。現存する法人は false
