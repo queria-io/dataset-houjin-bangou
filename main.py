@@ -120,17 +120,21 @@ def _report_fetch(scope: str, start: date, end: date) -> None:
         logger.warning("取得期間の送信を完了できませんでした")
 
 
-def _report_full(csv_url: str) -> None:
-    """全件の基準日は実際に読み込んだ全国版の CSV 名から取る。"""
-    name = Path(csv_url).name
-    match = re.fullmatch(r"00_zenkoku_all_([0-9]{8})[.]csv", name, re.IGNORECASE)
+def _full_date(csv_url: str) -> date | None:
+    """全件の基準日を、実際に読み込んだ全国版の CSV 名から取る (読めなければ None)。"""
+    match = re.fullmatch(r"00_zenkoku_all_([0-9]{8})[.]csv", Path(csv_url).name, re.IGNORECASE)
     if not match:
-        return
+        return None
     try:
         day = date.fromisoformat(match[1])
     except ValueError:
-        return
-    if day <= datetime.now(JST).date():
+        return None
+    return day if day <= datetime.now(JST).date() else None
+
+
+def _report_full(csv_url: str) -> None:
+    day = _full_date(csv_url)
+    if day:
         _report_fetch("full", day, day)
 
 
@@ -291,6 +295,21 @@ def fetch_histories(client: httpx.Client, app_id: str, dest: Path, n_requests: i
     return [str(p) for p in written if p]
 
 
+def _build_cmd(target: str, paths: list[str], history_paths: list[str]) -> tuple[list[str], str]:
+    var_arg = json.dumps({"houjin_csv_paths": paths, "houjin_history_csv_paths": history_paths})
+    return ["build", "--target", target, "--vars", var_arg], var_arg
+
+
+def _check_not_older(before: date | None) -> None:
+    """作り直した台帳の時点が、ビルドを始めたときの公開中の時点より古ければ止める。
+
+    ここで止まると fdl commit に進まないので、古い時点の台帳は公開されない。
+    """
+    after = _max_source_date()
+    if before and (after is None or after < before):
+        raise SystemExit(f"台帳の時点が公開中より古い (公開中 {before}, 今回 {after})。公開しない")
+
+
 def _dbt(cmds: list[list[str]]) -> None:
     dbt = dbtRunner()
     for cmd in cmds:
@@ -303,7 +322,8 @@ def main() -> None:
     target = os.environ.get("DBT_TARGET", sys.argv[1] if len(sys.argv) > 1 else "default")
     mode = (os.environ.get("SYNC_MODE") or "full").lower()
 
-    after = _max_source_date() if mode == "incremental" else None
+    published = _max_source_date()
+    after = published if mode == "incremental" else None
     if mode == "incremental" and after is None:
         logger.info("raw が存在しないため full にフォールバック")
         mode = "full"
@@ -330,19 +350,31 @@ def main() -> None:
             logger.info("未取込の差分なし。ビルドをスキップ (already up to date)")
             return
 
-        var_arg = json.dumps(
-            {"houjin_csv_paths": paths, "houjin_history_csv_paths": history_paths}
-        )
-        build_cmd = ["build", "--target", target, "--vars", var_arg]
+        build_cmd, var_arg = _build_cmd(target, paths, history_paths)
         if full_refresh:
             build_cmd.append("--full-refresh")
         # 過去分だけのときは、最新の行の raw_houjin_bangou を触らない
         if not paths:
             build_cmd += ["--select", "raw_houjin_bangou_records+"]
 
-        _dbt([["deps"], build_cmd, ["docs", "generate", "--target", target, "--vars", var_arg]])
+        _dbt([["deps"], build_cmd])
         if full_refresh:
             _report_full(paths[0])
+            # 全件は前月末日時点なので、続けて前日までの日次の差分を取り込む。
+            # 全件だけで公開すると、台帳が前月末日時点に戻る
+            full_day = _full_date(paths[0])
+            app_id = os.environ.get("HOUJIN_BANGOU_APP_ID")
+            if full_day and app_id:
+                daily_dir = Path(tmp, "daily")
+                daily_dir.mkdir()
+                daily_paths = fetch_daily(client, app_id, daily_dir, full_day)
+                if daily_paths:
+                    build_cmd, var_arg = _build_cmd(target, daily_paths, [])
+                    _dbt([build_cmd])
+            else:
+                logger.warning("日次の差分を取り込めません (全件の基準日か HOUJIN_BANGOU_APP_ID が無い)")
+        _check_not_older(published)
+        _dbt([["docs", "generate", "--target", target, "--vars", var_arg]])
 
 
 if __name__ == "__main__":
