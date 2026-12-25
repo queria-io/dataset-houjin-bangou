@@ -3,64 +3,126 @@ description: 国税庁 法人番号 全件データ（00_zenkoku_all_YYYYMMDD.cs
 hidden: true
 columns:
   - name: seq
-    description: 一連番号（ファイル内の連番。レコードの恒久的識別子ではない）
+    description:
+      ja: 一連番号（ファイル内の連番。レコードの恒久的識別子ではない）
+      en: Sequence number (serial number within the file; not a permanent identifier of the record)
   - name: corporate_number
-    description: 法人番号（13桁）
+    description:
+      ja: 法人番号（13桁）
+      en: Corporate number (13 digits)
   - name: process
-    description: 処理区分（01=新規、11=商号変更、12=所在地変更、21=登記記録の閉鎖等、71/72=吸収合併、81=登記閉鎖、99=削除 等）
+    description:
+      ja: 処理区分（01=新規、11=商号変更、12=所在地変更、21=登記記録の閉鎖等、71/72=吸収合併、81=登記閉鎖、99=削除 等）
+      en: Process category (01=new, 11=change of trade name, 12=change of address, 21=closure of registry record, etc., 71/72=absorption-type merger, 81=registry closure, 99=deletion, etc.)
   - name: correct
-    description: 訂正区分（0=訂正以外、1=訂正）
+    description:
+      ja: 訂正区分（0=訂正以外、1=訂正）
+      en: Correction category (0=other than correction, 1=correction)
   - name: update_date
-    description: 更新年月日（YYYY-MM-DD）
+    description:
+      ja: 更新年月日（YYYY-MM-DD）
+      en: Update date (YYYY-MM-DD)
   - name: change_date
-    description: 変更年月日（YYYY-MM-DD）
+    description:
+      ja: 変更年月日（YYYY-MM-DD）
+      en: Change date (YYYY-MM-DD)
   - name: name
-    description: 商号又は名称
+    description:
+      ja: 商号又は名称
+      en: Trade name or name
   - name: name_image_id
-    description: 商号又は名称イメージID
+    description:
+      ja: 商号又は名称イメージID
+      en: Trade name or name image ID
   - name: kind
-    description: 法人種別（101=国の機関、201=地方公共団体、301=株式会社、302=有限会社、303=合名会社、304=合資会社、305=合同会社、399=その他の設立登記法人、401=外国会社等、499=その他）
+    description:
+      ja: 法人種別（101=国の機関、201=地方公共団体、301=株式会社、302=有限会社、303=合名会社、304=合資会社、305=合同会社、399=その他の設立登記法人、401=外国会社等、499=その他）
+      en: Corporation type (101=national government organ, 201=local government, 301=stock company (kabushiki kaisha), 302=limited company (yugen kaisha), 303=general partnership company (gomei kaisha), 304=limited partnership company (goshi kaisha), 305=limited liability company (godo kaisha), 399=other corporation with establishment registration, 401=foreign company, etc., 499=other)
   - name: prefecture_name
-    description: 国内所在地（都道府県名）
+    description:
+      ja: 国内所在地（都道府県名）
+      en: Domestic address (prefecture name)
   - name: city_name
-    description: 国内所在地（市区町村名）
+    description:
+      ja: 国内所在地（市区町村名）
+      en: Domestic address (municipality name)
   - name: street_number
-    description: 国内所在地（丁目番地等）
+    description:
+      ja: 国内所在地（丁目番地等）
+      en: Domestic address (chome, lot number, etc.)
   - name: address_image_id
-    description: 国内所在地イメージID
+    description:
+      ja: 国内所在地イメージID
+      en: Domestic address image ID
   - name: prefecture_code
-    description: 都道府県コード（2桁、JIS X0401。国外所在地のみの法人では NULL）
+    description:
+      ja: 都道府県コード（2桁、JIS X0401。国外所在地のみの法人では NULL）
+      en: Prefecture code (2 digits, JIS X0401. NULL for corporations with only an overseas address)
   - name: city_code
-    description: 市区町村コード（3桁、JIS X0402 の市区町村部分）
+    description:
+      ja: 市区町村コード（3桁、JIS X0402 の市区町村部分）
+      en: Municipality code (3 digits, the municipality part of JIS X0402)
   - name: post_code
-    description: 郵便番号（7桁）
+    description:
+      ja: 郵便番号（7桁）
+      en: Postal code (7 digits)
   - name: address_outside
-    description: 国外所在地
+    description:
+      ja: 国外所在地
+      en: Overseas address
   - name: address_outside_image_id
-    description: 国外所在地イメージID
+    description:
+      ja: 国外所在地イメージID
+      en: Overseas address image ID
   - name: close_date
-    description: 登記記録の閉鎖等年月日（YYYY-MM-DD）
+    description:
+      ja: 登記記録の閉鎖等年月日（YYYY-MM-DD）
+      en: Date of closure of the registry record, etc. (YYYY-MM-DD)
   - name: close_cause
-    description: 登記記録の閉鎖等の事由（01=清算結了等、11=合併による消滅、21=登記官による閉鎖、31=その他）
+    description:
+      ja: 登記記録の閉鎖等の事由（01=清算結了等、11=合併による消滅、21=登記官による閉鎖、31=その他）
+      en: Cause of closure of the registry record, etc. (01=completion of liquidation, etc., 11=extinction due to merger, 21=closure by the registrar, 31=other)
   - name: successor_corporate_number
-    description: 承継先法人番号（合併等の場合）
+    description:
+      ja: 承継先法人番号（合併等の場合）
+      en: Successor Corporate number (in cases such as mergers)
   - name: change_cause
-    description: 変更事由の詳細
+    description:
+      ja: 変更事由の詳細
+      en: Details of the cause of change
   - name: assignment_date
-    description: 法人番号指定年月日（YYYY-MM-DD）
+    description:
+      ja: 法人番号指定年月日（YYYY-MM-DD）
+      en: Date of Corporate number designation (YYYY-MM-DD)
   - name: latest
-    description: 最新履歴（1=最新、0=過去履歴。全件データには最新履歴のみ収録され常に1）
+    description:
+      ja: 最新履歴（1=最新、0=過去履歴。全件データには最新履歴のみ収録され常に1）
+      en: Latest history (1=latest, 0=past history. The full data contains only the latest history, so it is always 1)
   - name: name_en
-    description: 商号又は名称（英語表記）
+    description:
+      ja: 商号又は名称（英語表記）
+      en: Trade name or name (in English)
   - name: prefecture_en
-    description: 国内所在地（都道府県、英語表記）
+    description:
+      ja: 国内所在地（都道府県、英語表記）
+      en: Domestic address (prefecture, in English)
   - name: city_street_en
-    description: 国内所在地（市区町村丁目番地等、英語表記）
+    description:
+      ja: 国内所在地（市区町村丁目番地等、英語表記）
+      en: Domestic address (municipality, chome, lot number, etc., in English)
   - name: address_outside_en
-    description: 国外所在地（英語表記）
+    description:
+      ja: 国外所在地（英語表記）
+      en: Overseas address (in English)
   - name: furigana
-    description: フリガナ
+    description:
+      ja: フリガナ
+      en: Furigana (phonetic reading)
   - name: hihyoji
-    description: 検索対象除外（0=対象、1=除外）
+    description:
+      ja: 検索対象除外（0=対象、1=除外）
+      en: Excluded from search (0=included, 1=excluded)
   - name: _source_date
-    description: 取り込み元ファイルの日付（全件は前月末日、差分は diff_YYYYMMDD の日付）。差分の未取込分の判定に使う
+    description:
+      ja: 取り込み元ファイルの日付（全件は前月末日、差分は diff_YYYYMMDD の日付）。差分の未取込分の判定に使う
+      en: Date of the source file (the last day of the previous month for the full data, the date in diff_YYYYMMDD for differential data). Used to determine which differential data has not been imported
