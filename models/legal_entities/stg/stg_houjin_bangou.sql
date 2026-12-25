@@ -38,7 +38,7 @@ SELECT
     city_street_en,
     address_outside_en,
     furigana AS name_kana,
-    -- 公開 mart の絞り込みに使うフラグ（mart で EXCLUDE する）
+    -- is_latest と is_excluded は mart の絞り込みに使い、公開しない
     (latest = '1')                 AS is_latest,
     (hihyoji = '1')                AS is_excluded,
     (close_date IS NOT NULL)       AS is_closed
