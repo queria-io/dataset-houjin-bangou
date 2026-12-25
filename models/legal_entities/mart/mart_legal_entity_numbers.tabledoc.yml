@@ -19,73 +19,153 @@ primary_key: [legal_entity_number]
 sources: [houjin-bangou]
 columns:
   - name: legal_entity_number
-    title: 法人番号
-    description: 13桁
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13桁
+      en: 13 digits
     entity: legal_entity
   - name: seq
-    title: 一連番号
-    description: ファイル内の連番（恒久的な識別子ではない）
+    title:
+      ja: 一連番号
+      en: Sequence number
+    description:
+      ja: ファイル内の連番（恒久的な識別子ではない）
+      en: Serial number within the file (not a permanent identifier)
   - name: process
-    title: 処理区分
-    description: 01=新規、11=商号変更、12=所在地変更、21=登記記録の閉鎖等など
+    title:
+      ja: 処理区分
+      en: Process category
+    description:
+      ja: 01=新規、11=商号変更、12=所在地変更、21=登記記録の閉鎖等など
+      en: 01=new, 11=change of trade name, 12=change of address, 21=closure of registry record, etc., and so on
   - name: correct
-    title: 訂正区分
-    description: 0=訂正以外、1=訂正
+    title:
+      ja: 訂正区分
+      en: Correction category
+    description:
+      ja: 0=訂正以外、1=訂正
+      en: 0=other than correction, 1=correction
   - name: update_date
-    title: 更新年月日
+    title:
+      ja: 更新年月日
+      en: Update date
   - name: change_date
-    title: 変更年月日
+    title:
+      ja: 変更年月日
+      en: Change date
   - name: name
-    title: 商号又は名称
+    title:
+      ja: 商号又は名称
+      en: Trade name or name
   - name: kind
-    title: 法人種別
-    description: 101=国の機関、201=地方公共団体、301=株式会社、302=有限会社、303=合名会社、304=合資会社、305=合同会社、399=その他の設立登記法人、401=外国会社等、499=その他
+    title:
+      ja: 法人種別
+      en: Corporation type
+    description:
+      ja: 101=国の機関、201=地方公共団体、301=株式会社、302=有限会社、303=合名会社、304=合資会社、305=合同会社、399=その他の設立登記法人、401=外国会社等、499=その他
+      en: 101=national government organ, 201=local government, 301=stock company (kabushiki kaisha), 302=limited company (yugen kaisha), 303=general partnership company (gomei kaisha), 304=limited partnership company (goshi kaisha), 305=limited liability company (godo kaisha), 399=other corporation with establishment registration, 401=foreign company, etc., 499=other
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: street_number
-    title: 丁目番地等
+    title:
+      ja: 丁目番地等
+      en: Block, lot number, etc.
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁（JIS X0401）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁（JIS X0401）
+      en: 2 digits (JIS X0401)
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 5桁（都道府県コードと市区町村コード、チェックディジットなし）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5桁（都道府県コードと市区町村コード、チェックディジットなし）
+      en: 5 digits (prefecture code and municipality code, without check digit)
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 全国地方公共団体コード（6 桁、チェックディジット付き）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 全国地方公共団体コード（6 桁、チェックディジット付き）
+      en: Local government code (6 digits, with check digit)
     entity: city
   - name: postal_code
-    title: 郵便番号
-    description: 7桁
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7桁
+      en: 7 digits
     entity: postal_code
   - name: address_outside
-    title: 国外所在地
+    title:
+      ja: 国外所在地
+      en: Overseas address
   - name: close_date
-    title: 登記記録の閉鎖等年月日
-    description: 現存する法人では NULL
+    title:
+      ja: 登記記録の閉鎖等年月日
+      en: Date of closure or similar event of the registration record
+    description:
+      ja: 現存する法人では NULL
+      en: NULL for existing corporations
   - name: close_cause
-    title: 登記記録の閉鎖等の事由
-    description: 01=清算の結了等、11=合併による解散等、21=登記官による閉鎖、31=その他の清算の結了等。現存する法人では NULL
+    title:
+      ja: 登記記録の閉鎖等の事由
+      en: Reason for closure or similar event of the registration record
+    description:
+      ja: 01=清算の結了等、11=合併による解散等、21=登記官による閉鎖、31=その他の清算の結了等。現存する法人では NULL
+      en: 01=completion of liquidation, etc., 11=dissolution due to merger, etc., 21=closure by the registrar, 31=other completion of liquidation, etc. NULL for existing corporations
   - name: successor_legal_entity_number
-    title: 承継先法人番号
-    description: 合併で解散した法人の承継先
+    title:
+      ja: 承継先法人番号
+      en: Successor corporate number
+    description:
+      ja: 合併で解散した法人の承継先
+      en: Successor of a corporation dissolved by merger
   - name: change_cause
-    title: 変更事由の詳細
+    title:
+      ja: 変更事由の詳細
+      en: Details of the cause of change
   - name: assignment_date
-    title: 法人番号指定年月日
+    title:
+      ja: 法人番号指定年月日
+      en: Corporate number designation date
   - name: name_en
-    title: 商号又は名称（英語）
+    title:
+      ja: 商号又は名称（英語）
+      en: Trade name or name (English)
   - name: prefecture_en
-    title: 国内所在地都道府県（英語）
+    title:
+      ja: 国内所在地都道府県（英語）
+      en: Domestic address prefecture (English)
   - name: city_street_en
-    title: 国内所在地市区町村丁目番地等（英語）
+    title:
+      ja: 国内所在地市区町村丁目番地等（英語）
+      en: Domestic address municipality, block, lot number, etc. (English)
   - name: address_outside_en
-    title: 国外所在地（英語）
+    title:
+      ja: 国外所在地（英語）
+      en: Overseas address (English)
   - name: name_kana
-    title: フリガナ
+    title:
+      ja: フリガナ
+      en: Furigana (phonetic reading)
   - name: is_closed
-    title: 閉鎖
-    description: 登記記録が閉鎖された法人なら true。現存する法人は false
+    title:
+      ja: 閉鎖
+      en: Closure
+    description:
+      ja: 登記記録が閉鎖された法人なら true。現存する法人は false
+      en: true for corporations whose registry record has been closed. false for existing corporations
