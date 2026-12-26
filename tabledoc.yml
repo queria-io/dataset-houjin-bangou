@@ -42,4 +42,6 @@ spatial_coverage: [JP]
 update_frequency: daily
 schemas:
   - name: legal_entities
-    title: 法人番号
+    title:
+      ja: 法人番号
+      en: Corporate numbers
