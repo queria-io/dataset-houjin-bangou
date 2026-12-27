@@ -112,6 +112,7 @@ columns:
     description:
       ja: 5桁（都道府県コードと市区町村コード、チェックディジットなし）
       en: 5 digits (prefecture code and municipality code, without check digit)
+    entity: jp.city
   - name: local_government_code
     title:
       ja: 全国地方公共団体コード
@@ -150,6 +151,7 @@ columns:
     description:
       ja: 合併で解散した法人の承継先
       en: Successor of a corporation dissolved by merger
+    entity: jp.legal_entity
   - name: change_cause
     title:
       ja: 変更事由の詳細
