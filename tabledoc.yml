@@ -14,11 +14,18 @@ description:
     Source: National Tax Agency Corporate Number Publication Site (National Tax Agency). This dataset was created from information obtained through the Web-API of the National Tax Agency's Corporate Number System, but the National Tax Agency does not guarantee its content. It is redistributed under terms of use that conform to the Public Data License (version 1.0). Its currency, accuracy, and completeness are not guaranteed.
 image: cover.png
 topics:
-  - 法人番号
-  - 企業マスタ
-  - 商号
-  - 旧商号
-  - 国税庁
+  ja:
+    - 法人番号
+    - 企業マスタ
+    - 商号
+    - 旧商号
+    - 国税庁
+  en:
+    - corporate number
+    - company master
+    - company names
+    - former company names
+    - National Tax Agency
 synonyms: [法人番号, 企業マスタ, 商業登記, 国税庁]
 language: ja
 licenses:
