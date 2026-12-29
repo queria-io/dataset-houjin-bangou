@@ -1,3 +1,4 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.raw_houjin_bangou_records
 description: 取り込んだ全件データと日次差分の行を、重複を除いてすべて溜めたもの。法人番号の変更履歴の元
 hidden: true
