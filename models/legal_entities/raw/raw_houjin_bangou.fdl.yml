@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.raw_houjin_bangou
 description: 国税庁 法人番号 全件データ（00_zenkoku_all_YYYYMMDD.csv）の生データ。全30列、すべて VARCHAR で取り込む
 hidden: true
 columns:
