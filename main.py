@@ -255,15 +255,12 @@ def fetch_daily(client: httpx.Client, app_id: str, dest: Path, after: date) -> l
     targets = webapi.days(after + timedelta(1), yesterday)
     logger.info("差分対象: %d 日分 (after=%s)", len(targets), after)
     paths = []
-    complete = True
     for day in targets:
-        pages = webapi.diff_pages(client, app_id, day)
-        body = "".join(page.body for page in pages)
+        body = webapi.fetch_diff(client, app_id, day)
         path = webapi.write_csv(dest, f"diff_{day:%Y%m%d}.csv", body)
         if path:
             paths.append(str(path))
-        complete = complete and webapi.complete_diff(pages)
-    if targets and complete:
+    if targets:
         _report_fetch("diff", targets[0], targets[-1])
     return paths
 

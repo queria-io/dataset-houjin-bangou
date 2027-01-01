@@ -9,7 +9,7 @@ description:
 
     - 2015 年 12 月以降の変更は、Web-API の期間指定で取得しています。それより前から続く法人の商号変更は、法人番号指定の変更履歴から取得しています。過去分は日次の更新で少しずつ追加しています
 
-    - 検索対象除外の法人は含みません'
+    - 最新の台帳にある法人番号のみを収録し、削除や検索対象除外となった法人は含みません'
   en: 'History of each corporate number: registration, trade name changes, address
     changes, and closure of registry records. Each row is the state after one change,
     and closed corporations are included. You can look up a corporate number by a
@@ -21,7 +21,7 @@ description:
     the change history of corporate number assignment. Past records are added gradually
     through the daily update.
 
-    - Corporations excluded from search are not included.'
+    - Only numbers in the current register are included. Withdrawn numbers and corporations excluded from search are omitted.'
 primary_key:
 - legal_entity_number
 - history_seq
@@ -56,10 +56,10 @@ columns:
     ja: 処理区分
     en: Process category
   description:
-    ja: 01=新規、11=商号又は名称の変更、12=国内所在地の変更、13=国外所在地の変更、21=登記記録の閉鎖等、22=登記記録の閉鎖等の消除、71=吸収合併、72=吸収合併無効、81=商号の登記の抹消、99=削除
+    ja: 01=新規、11=商号又は名称の変更、12=国内所在地の変更、13=国外所在地の変更、21=登記記録の閉鎖等、22=登記記録の復活等、71=吸収合併、72=吸収合併無効、81=商号の登記の抹消、99=削除
     en: 01=new, 11=change of trade name or name, 12=change of domestic address, 13=change
-      of overseas address, 21=closure of registry record, etc., 22=cancellation of
-      closure of registry record, etc., 71=absorption-type merger, 72=invalidation
+      of overseas address, 21=closure of registry record, etc., 22=reinstatement of
+      registry record, etc., 71=absorption-type merger, 72=invalidation
       of absorption-type merger, 81=deletion of trade name registration, 99=deletion
 - name: correct
   title:

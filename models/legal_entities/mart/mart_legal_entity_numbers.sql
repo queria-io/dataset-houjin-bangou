@@ -3,5 +3,6 @@
 --   not is_excluded  検索対象除外でない
 SELECT * EXCLUDE (is_latest, is_excluded)
 FROM {{ ref('stg_houjin_bangou') }}
-WHERE is_latest
+WHERE process <> '99'
+  AND is_latest
   AND NOT is_excluded

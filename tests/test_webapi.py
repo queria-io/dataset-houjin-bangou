@@ -78,3 +78,9 @@ def test_days_and_chunks():
 def test_write_csv_skips_empty(tmp_path):
     assert webapi.write_csv(tmp_path, "a.csv", "") is None
     assert webapi.write_csv(tmp_path, "b.csv", "x\n").read_text() == "x\n"
+
+
+def test_incomplete_history_rejects_missing_rows():
+    with _client(lambda _: httpx.Response(200, text=_page(2, 1, 1, 1))) as client:
+        with pytest.raises(ValueError, match="Incomplete corporate history"):
+            webapi.fetch_history(client, "APPID", ["1010001000001"], wait=0)
