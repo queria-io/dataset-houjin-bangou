@@ -2,7 +2,11 @@
    元は全件データ・日次の差分・Web-API の期間指定（2015-12-01 以降）と法人番号指定の変更履歴。 #}
 
 with deduped as (
-    select * from {{ ref('stg_houjin_bangou_records') }}
+    -- 変更履歴を遡って取得しても、台帳から削除された法人の旧商号や所在地を戻さない。
+    select h.*
+    from {{ ref('stg_houjin_bangou_records') }} h
+    semi join {{ ref('mart_legal_entity_numbers') }} using (legal_entity_number)
+    where h.process <> '99'
 ),
 
 ordered as (

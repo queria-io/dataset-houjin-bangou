@@ -69,11 +69,14 @@ def diff_pages(client: httpx.Client, app_id: str, day: date, wait: float = 1.0) 
 
 
 def fetch_diff(client: httpx.Client, app_id: str, day: date, wait: float = 1.0) -> str:
-    return "".join(p.body for p in diff_pages(client, app_id, day, wait))
+    pages = diff_pages(client, app_id, day, wait)
+    if not complete_diff(pages):
+        raise ValueError(f"Incomplete corporate data for {day.isoformat()}")
+    return "".join(page.body for page in pages)
 
 
 def complete_diff(pages: list[Page]) -> bool:
-    """取得記録用の照合。空の日も、0 件を示す応答が必要。"""
+    """総件数・分割番号・分割数・CSV の列数を確認する。空の日も 0 件の応答が必要。"""
     if not pages:
         return False
     total = pages[0].total
@@ -102,7 +105,10 @@ def fetch_history(
     if not 0 < len(numbers) <= NUM_BATCH:
         raise ValueError(f"法人番号は 1〜{NUM_BATCH} 件で渡す: {len(numbers)} 件")
     params = {"id": app_id, "number": ",".join(numbers), "history": "1"}
-    return "".join(p.body for p in _pages(client, "num", params, wait))
+    pages = list(_pages(client, "num", params, wait))
+    if not complete_diff(pages):
+        raise ValueError("Incomplete corporate history")
+    return "".join(page.body for page in pages)
 
 
 def days(start: date, end: date) -> list[date]:

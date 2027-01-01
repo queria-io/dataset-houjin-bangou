@@ -33,14 +33,17 @@ def test_daily_requires_all_days(monkeypatch, tmp_path, middle):
     report = Mock()
     monkeypatch.setattr(main, "_report_fetch", report)
     monkeypatch.setattr(webapi, "diff_pages", Mock(side_effect=[pages, middle, [EMPTY]]))
+    if middle != [EMPTY]:
+        with pytest.raises(ValueError, match="Incomplete corporate data"):
+            main.fetch_daily(None, "fake", tmp_path, yesterday - timedelta(3))
+        assert webapi.diff_pages.call_count == 2
+        report.assert_not_called()
+        return
     paths = main.fetch_daily(None, "fake", tmp_path, yesterday - timedelta(3))
     assert len(paths) == 1
     assert Path(paths[0]).read_text() == ROW * 2
     assert not main.fetch_daily(None, "fake", tmp_path, yesterday)
-    if middle == [EMPTY]:
-        report.assert_called_once_with("diff", yesterday - timedelta(2), yesterday)
-    else:
-        report.assert_not_called()
+    report.assert_called_once_with("diff", yesterday - timedelta(2), yesterday)
 
 
 def test_full_fallback_uses_actual_csv_date(monkeypatch):

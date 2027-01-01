@@ -13,5 +13,5 @@ select
 from {{ ref('raw_houjin_bangou_records') }}
 qualify row_number() over (
     partition by legal_entity_number, process, change_date
-    order by _source_date desc, update_date desc
+    order by _source_date desc, update_date desc, seq::bigint desc
 ) = 1
